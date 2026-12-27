@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class EquipmentReservationSystemApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(EquipmentReservationSystemApplication.class, args);
+		SpringApplication.run(
+				EquipmentReservationSystemApplication.class, args);
 	}
-
 }
