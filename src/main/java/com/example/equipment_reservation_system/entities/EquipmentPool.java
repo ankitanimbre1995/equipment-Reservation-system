@@ -2,11 +2,13 @@ package com.example.equipment_reservation_system.entities;
 
 import com.example.equipment_reservation_system.enums.EquipmentPoolStatus;
 import jakarta.persistence.*;
+import lombok.Data;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "equipment_pools")
+@Data
 public class EquipmentPool {
 
     @Id

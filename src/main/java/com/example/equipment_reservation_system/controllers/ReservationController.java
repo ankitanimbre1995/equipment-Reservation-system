@@ -18,12 +18,15 @@ public class ReservationController {
     private final ReservationService reservationService;
 
     @PostMapping
-    public ResponseEntity<ReservationResponseDto> create(
-            @Valid @RequestBody ReservationRequestDto reservationRequestDto) {
+    public ResponseEntity<ReservationResponseDto> createReservation(
+            @Valid @RequestBody ReservationRequestDto request) {
+
+        ReservationResponseDto response =
+                reservationService.createReservation(request);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(reservationService.createReservation(reservationRequestDto));
+                .body(response);
     }
 
     @GetMapping
@@ -33,14 +36,6 @@ public class ReservationController {
                 reservationService.getMyReservations()
         );
     }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<ReservationResponseDto> getById(
-            @PathVariable Long id) {
-
-        return ResponseEntity.ok(
-                reservationService.getMyReservation(id));
-            }
 
     @PatchMapping("/{id}/cancel")
     public ResponseEntity<Void> cancel(

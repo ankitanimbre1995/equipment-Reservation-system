@@ -2,6 +2,7 @@ package com.example.equipment_reservation_system.configurations;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -25,8 +26,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/user/login").permitAll()
                         .requestMatchers("/api/manager/**").hasRole("MANAGER")
-                        .anyRequest().authenticated()
-                );
+                        .requestMatchers("/api/equipment").hasAnyRole("USER", "MANAGER")
+                        .anyRequest().authenticated())
+                        .httpBasic(Customizer.withDefaults());
+
 
         return http.build();
     }

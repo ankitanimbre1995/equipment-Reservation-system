@@ -9,22 +9,24 @@ import java.time.Instant;
 
 @Data
 public class ReservationRequestDto {
+
     @NotNull(message = "Equipment pool ID is required")
-    Long poolId;
+    private Long poolId;
 
     @NotNull(message = "Quantity is required")
     @Min(value = 1, message = "Quantity must be at least 1")
-    Integer quantity;
+    private Integer quantity;
 
     @NotNull(message = "Start time is required")
     @Future(message = "Start time must be in the future")
-    Instant startTime;
+    private Instant startTime;
 
     @NotNull(message = "End time is required")
     @Future(message = "End time must be in the future")
-    Instant endTime;
+    private Instant endTime;
 
-    boolean isValid(){
-         return this.endTime.isAfter(this.startTime);
-     }
+
+    boolean isValid() {
+        return this.endTime.isAfter(this.startTime);
+    }
 }

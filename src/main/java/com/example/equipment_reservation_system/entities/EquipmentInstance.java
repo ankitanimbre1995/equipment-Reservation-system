@@ -2,9 +2,11 @@ package com.example.equipment_reservation_system.entities;
 
 import com.example.equipment_reservation_system.enums.EquipmentInstanceStatus;
 import jakarta.persistence.*;
+import lombok.Data;
 
 @Entity
 @Table(name = "equipment_instances")
+@Data
 public class EquipmentInstance {
 
     @Id

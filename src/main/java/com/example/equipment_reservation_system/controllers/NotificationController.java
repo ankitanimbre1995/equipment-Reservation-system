@@ -8,4 +8,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/notification")
 @RequiredArgsConstructor
 public class NotificationController {
+
+
 }

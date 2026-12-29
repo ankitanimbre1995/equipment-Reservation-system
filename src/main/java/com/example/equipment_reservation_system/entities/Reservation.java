@@ -2,11 +2,13 @@ package com.example.equipment_reservation_system.entities;
 
 import com.example.equipment_reservation_system.enums.ReservationStatus;
 import jakarta.persistence.*;
+import lombok.Data;
 
 import java.time.Instant;
 
 @Entity
 @Table(name = "reservations")
+@Data
 public class Reservation {
 
         @Id
@@ -18,8 +20,11 @@ public class Reservation {
         private User user;
 
         @ManyToOne(fetch = FetchType.LAZY)
-        @JoinColumn(name = "equipment_instance_id", nullable = false)
-        private EquipmentInstance equipmentInstance;
+        @JoinColumn(name = "pool_id", nullable = false)
+        private EquipmentPool equipmentPool;
+
+        @Column(nullable = false)
+        private Integer quantity;
 
         @Column(nullable = false)
         private Instant startTime;
