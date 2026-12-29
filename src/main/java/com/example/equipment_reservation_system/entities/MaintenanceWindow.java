@@ -1,11 +1,13 @@
 package com.example.equipment_reservation_system.entities;
 
 import jakarta.persistence.*;
+import lombok.Data;
 
 import java.time.Instant;
 
 @Entity
 @Table(name = "maintenance_windows")
+@Data
 public class MaintenanceWindow {
 
     @Id

@@ -8,12 +8,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 import jakarta.persistence.GenerationType;
+import lombok.Data;
 
 
 import java.time.Instant;
 
 @Entity
 @Table(name = "notifications")
+@Data
 public class Notification {
 
     @Id
